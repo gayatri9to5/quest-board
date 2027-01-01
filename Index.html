@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MO'S PHD QUEST BOARD — Scopus Q1/Q2 Tracker</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load 8-Bit Retro Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sun: #FFF8D6;
+      --card-yellow: #FFE066;
+      --btn-yellow: #FFD43B;
+      --accent-amber: #F59F00;
+      --navy-ink: #1D3557;
+      --blue-primary: #2B6CB0;
+      --blue-sky: #4DABF7;
+      --blue-soft: #E7F5FF;
+    }
+
+    body {
+      font-family: 'VT323', monospace;
+      font-size: 19px;
+      line-height: 1.35;
+      color: var(--navy-ink);
+      background-color: var(--bg-sun);
+      background-image:
+        radial-gradient(rgba(29, 53, 87, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(to right, rgba(77, 171, 247, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(77, 171, 247, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 24px 24px;
+    }
+
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .font-vt {
+      font-family: 'VT323', monospace;
+    }
+
+    /* Thick Pixel Box & Hard Offset Shadow */
+    .pixel-box {
+      border: 3px solid var(--navy-ink);
+      box-shadow: 4px 4px 0px var(--navy-ink);
+      border-radius: 2px;
+    }
+
+    .pixel-box-lg {
+      border: 4px solid var(--navy-ink);
+      box-shadow: 6px 6px 0px var(--navy-ink);
+      border-radius: 2px;
+    }
+
+    .pixel-btn {
+      border: 3px solid var(--navy-ink);
+      box-shadow: 4px 4px 0px var(--navy-ink);
+      border-radius: 2px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+    }
+
+    .pixel-btn:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 3px 3px 0px var(--navy-ink);
+    }
+
+    .pixel-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--navy-ink);
+    }
+
+    .pixel-btn-sm {
+      border: 2px solid var(--navy-ink);
+      box-shadow: 2px 2px 0px var(--navy-ink);
+      border-radius: 2px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .pixel-btn-sm:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--navy-ink);
+    }
+
+    .pixel-btn-sm:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--navy-ink);
+    }
+
+    .pixel-input {
+      border: 3px solid var(--navy-ink);
+      box-shadow: inset 2px 2px 0px rgba(29, 53, 87, 0.12);
+      border-radius: 2px;
+      background-color: #FFFFFF;
+      color: var(--navy-ink);
+      font-family: 'VT323', monospace;
+      font-size: 19px;
+    }
+
+    .pixel-input:focus {
+      outline: none;
+      background-color: var(--blue-soft);
+      box-shadow: inset 2px 2px 0px rgba(43, 108, 176, 0.25), 0 0 0 2px var(--blue-sky);
+    }
+
+    .pixel-badge {
+      border: 2px solid var(--navy-ink);
+      box-shadow: 2px 2px 0px var(--navy-ink);
+      border-radius: 2px;
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    @keyframes pixelBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pixelBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.25; }
+    }
+
+    .animate-pixel-bounce {
+      animation: pixelBounce 2s steps(2, end) infinite;
+    }
+
+    .animate-pixel-blink {
+      animation: pixelBlink 1.2s steps(1, end) infinite;
+    }
+
+    /* Pixel-styled scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-sun);
+      border-left: 2px solid var(--navy-ink);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--blue-sky);
+      border: 2px solid var(--navy-ink);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--btn-yellow);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 8-Bit Player Login Gate -->
+  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#2B6CB0] p-4" style="background-image: radial-gradient(rgba(255, 224, 102, 0.25) 2px, transparent 2px); background-size: 24px 24px;">
+    <div class="bg-[#FFF8D6] pixel-box-lg w-full max-w-md p-6 sm:p-8 text-center space-y-5">
+      <div class="w-16 h-16 bg-[#FFD43B] pixel-box flex items-center justify-center mx-auto animate-pixel-bounce">
+        <svg viewBox="0 0 12 12" class="w-9 h-9" shape-rendering="crispEdges">
+          <rect x="3" y="1" width="6" height="4" fill="#1D3557"/>
+          <rect x="4" y="2" width="4" height="3" fill="#FFF8D6"/>
+          <rect x="2" y="5" width="8" height="6" fill="#1D3557"/>
+          <rect x="3" y="6" width="6" height="4" fill="#4DABF7"/>
+          <rect x="5" y="7" width="2" height="2" fill="#1D3557"/>
+        </svg>
+      </div>
+      <div>
+        <span class="font-pixel text-[9px] bg-[#FFE066] text-[#1D3557] px-2 py-0.5 border-2 border-[#1D3557]">PLAYER 1 LOCK</span>
+        <h2 class="font-pixel text-sm sm:text-base text-[#1D3557] mt-3 leading-snug">Mo's PhD Quest Board</h2>
+        <p class="text-lg text-[#2B6CB0] mt-1">Enter your secret password to continue your quest!</p>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-3 text-left">
+        <div>
+          <label for="loginUser" class="block font-pixel text-[9px] text-[#1D3557] mb-1">PLAYER NAME</label>
+          <input id="loginUser" type="text" required placeholder="Mo" class="pixel-input w-full px-3 py-2" />
+        </div>
+        <div>
+          <label for="loginPass" class="block font-pixel text-[9px] text-[#1D3557] mb-1">SECRET CODE</label>
+          <input id="loginPass" type="password" required placeholder="••••••" class="pixel-input w-full px-3 py-2" />
+        </div>
+        <p id="loginError" class="hidden font-pixel text-[9px] text-red-600 text-center pt-1">WRONG CODE! TRY AGAIN.</p>
+        <button type="submit" class="pixel-btn w-full py-2.5 font-pixel text-[10px] text-[#1D3557] bg-[#FFD43B] hover:bg-[#F59F00]">
+          START QUEST &#9654;
+        </button>
+      </form>
+      <p class="text-sm text-[#1D3557]/75">Default code: <strong class="font-pixel text-[9px] text-[#2B6CB0]">siddi2027</strong></p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-[#2B6CB0] border-b-4 border-[#1D3557] sticky top-0 z-30 shadow-[0_4px_0_#1D3557]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Cute Pixel Drum / Music Note Badge -->
+        <div class="w-12 h-12 bg-[#FFD43B] pixel-box flex items-center justify-center shrink-0 animate-pixel-bounce">
+          <svg viewBox="0 0 16 16" class="w-8 h-8" shape-rendering="crispEdges">
+            <!-- Pixel Music Note -->
+            <rect x="6" y="2" width="7" height="2" fill="#1D3557"/>
+            <rect x="6" y="4" width="2" height="7" fill="#1D3557"/>
+            <rect x="11" y="4" width="2" height="6" fill="#1D3557"/>
+            <rect x="3" y="10" width="5" height="4" fill="#2B6CB0"/>
+            <rect x="3" y="10" width="5" height="1" fill="#4DABF7"/>
+            <rect x="8" y="9" width="5" height="4" fill="#2B6CB0"/>
+            <rect x="8" y="9" width="5" height="1" fill="#4DABF7"/>
+            <rect x="2" y="11" width="1" height="2" fill="#1D3557"/>
+            <rect x="3" y="13" width="4" height="1" fill="#1D3557"/>
+            <rect x="8" y="12" width="4" height="1" fill="#1D3557"/>
+            <rect x="13" y="10" width="1" height="2" fill="#1D3557"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-pixel text-[9px] bg-[#FFE066] text-[#1D3557] px-2 py-0.5 border-2 border-[#1D3557]">LVL 1 &bull; SCOPUS Q1/Q2</span>
+            <span class="font-pixel text-[9px] text-[#FFE066] animate-pixel-blink">&#9733; PRESS START</span>
+          </div>
+          <h1 class="font-pixel text-sm sm:text-base md:text-lg text-white leading-snug mt-1.5 drop-shadow-[2px_2px_0_#1D3557]">
+            Mo's PhD Quest Board
+          </h1>
+          <p class="text-[#E7F5FF] text-base sm:text-lg leading-tight mt-0.5">
+            &#9834; Ethnomusicology, African Diaspora, Indian Ocean &amp; South Asian Studies
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="exportToCSV()" class="pixel-btn inline-flex items-center gap-1.5 px-3 py-2 font-pixel text-[10px] text-[#1D3557] bg-[#E7F5FF] hover:bg-[#4DABF7]" title="Export as CSV">
+          <svg viewBox="0 0 12 12" class="w-3.5 h-3.5" shape-rendering="crispEdges">
+            <rect x="5" y="1" width="2" height="6" fill="#1D3557"/>
+            <rect x="3" y="5" width="6" height="2" fill="#1D3557"/>
+            <rect x="4" y="7" width="4" height="1" fill="#1D3557"/>
+            <rect x="1" y="9" width="10" height="2" fill="#1D3557"/>
+          </svg>
+          CSV
+        </button>
+
+        <button onclick="exportToJSON()" class="pixel-btn inline-flex items-center gap-1.5 px-3 py-2 font-pixel text-[10px] text-[#1D3557] bg-[#E7F5FF] hover:bg-[#4DABF7]" title="Export as JSON Backup">
+          <svg viewBox="0 0 12 12" class="w-3.5 h-3.5" shape-rendering="crispEdges">
+            <rect x="2" y="1" width="7" height="10" fill="#FFD43B"/>
+            <rect x="1" y="1" width="1" height="10" fill="#1D3557"/>
+            <rect x="9" y="2" width="1" height="9" fill="#1D3557"/>
+            <rect x="2" y="0" width="7" height="1" fill="#1D3557"/>
+            <rect x="2" y="11" width="7" height="1" fill="#1D3557"/>
+            <rect x="3" y="2" width="4" height="3" fill="#1D3557"/>
+            <rect x="3" y="7" width="5" height="3" fill="#FFFFFF"/>
+          </svg>
+          JSON
+        </button>
+
+        <label class="pixel-btn inline-flex items-center gap-1.5 px-3 py-2 font-pixel text-[10px] text-[#1D3557] bg-[#FFE066] hover:bg-[#FFD43B] cursor-pointer" title="Import JSON Backup">
+          <svg viewBox="0 0 12 12" class="w-3.5 h-3.5" shape-rendering="crispEdges">
+            <rect x="5" y="4" width="2" height="6" fill="#1D3557"/>
+            <rect x="3" y="3" width="6" height="2" fill="#1D3557"/>
+            <rect x="4" y="2" width="4" height="1" fill="#1D3557"/>
+            <rect x="1" y="9" width="10" height="2" fill="#1D3557"/>
+          </svg>
+          LOAD
+          <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importFromJSON(event)" />
+        </label>
+
+        <button onclick="openModal()" class="pixel-btn inline-flex items-center gap-1.5 px-4 py-2 font-pixel text-[10px] text-[#1D3557] bg-[#FFD43B] hover:bg-[#F59F00]">
+          <span>+</span>
+          NEW QUEST
+        </button>
+
+        <button onclick="logout()" class="pixel-btn inline-flex items-center gap-1.5 px-3 py-2 font-pixel text-[10px] text-white bg-[#1D3557] hover:bg-[#2B6CB0]" title="Lock Board">
+          LOGOUT
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+    <!-- 1. Summary Stats Dashboard (RPG Status Bar) -->
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4" aria-label="Summary Statistics">
+      <!-- Total Tracked -->
+      <div class="bg-[#FFE066] pixel-box p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-pixel text-[8px] text-[#1D3557] leading-tight">TOTAL<br/>JOURNALS</span>
+          <!-- Pixel Scroll Icon -->
+          <svg viewBox="0 0 12 12" class="w-5 h-5 shrink-0" shape-rendering="crispEdges">
+            <rect x="2" y="1" width="8" height="10" fill="#FFF8D6"/>
+            <rect x="1" y="1" width="1" height="10" fill="#1D3557"/>
+            <rect x="10" y="1" width="1" height="10" fill="#1D3557"/>
+            <rect x="2" y="0" width="8" height="1" fill="#1D3557"/>
+            <rect x="2" y="11" width="8" height="1" fill="#1D3557"/>
+            <rect x="3" y="3" width="6" height="1" fill="#2B6CB0"/>
+            <rect x="3" y="5" width="6" height="1" fill="#2B6CB0"/>
+            <rect x="3" y="7" width="4" height="1" fill="#2B6CB0"/>
+          </svg>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-total" class="font-pixel text-xl sm:text-2xl text-[#1D3557]">0</span>
+          <span class="text-sm text-[#1D3557] font-bold">ALL</span>
+        </div>
+      </div>
+
+      <!-- Open Now -->
+      <div class="bg-[#E7F5FF] pixel-box p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-pixel text-[8px] text-[#2B6CB0] leading-tight">OPEN<br/>QUESTS</span>
+          <!-- Pixel Heart / Sparkle Icon -->
+          <svg viewBox="0 0 12 12" class="w-5 h-5 shrink-0" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="3" height="2" fill="#2B6CB0"/>
+            <rect x="7" y="2" width="3" height="2" fill="#2B6CB0"/>
+            <rect x="1" y="3" width="10" height="3" fill="#4DABF7"/>
+            <rect x="2" y="6" width="8" height="2" fill="#2B6CB0"/>
+            <rect x="4" y="8" width="4" height="2" fill="#2B6CB0"/>
+            <rect x="5" y="10" width="2" height="1" fill="#1D3557"/>
+          </svg>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-open" class="font-pixel text-xl sm:text-2xl text-[#2B6CB0]">0</span>
+          <span class="font-pixel text-[8px] bg-[#4DABF7] text-white px-1.5 py-0.5 border border-[#1D3557]">LIVE</span>
+        </div>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="bg-[#FFF8D6] pixel-box p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-pixel text-[8px] text-[#1D3557] leading-tight">UPCOMING<br/>CFP</span>
+          <!-- Pixel Calendar / Clock Icon -->
+          <svg viewBox="0 0 12 12" class="w-5 h-5 shrink-0" shape-rendering="crispEdges">
+            <rect x="1" y="2" width="10" height="9" fill="#FFD43B"/>
+            <rect x="1" y="2" width="10" height="2" fill="#1D3557"/>
+            <rect x="3" y="0" width="2" height="2" fill="#1D3557"/>
+            <rect x="7" y="0" width="2" height="2" fill="#1D3557"/>
+            <rect x="3" y="6" width="2" height="2" fill="#1D3557"/>
+            <rect x="7" y="6" width="2" height="2" fill="#1D3557"/>
+          </svg>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-soon" class="font-pixel text-xl sm:text-2xl text-[#F59F00]">0</span>
+          <span class="text-sm text-[#1D3557] font-bold">SOON</span>
+        </div>
+      </div>
+
+      <!-- Closed -->
+      <div class="bg-[#E7F5FF] pixel-box p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-pixel text-[8px] text-[#1D3557] leading-tight">CLOSED<br/>WINDOWS</span>
+          <!-- Pixel Lock Icon -->
+          <svg viewBox="0 0 12 12" class="w-5 h-5 shrink-0" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="6" height="4" fill="#1D3557"/>
+            <rect x="4" y="2" width="4" height="3" fill="#E7F5FF"/>
+            <rect x="2" y="5" width="8" height="6" fill="#1D3557"/>
+            <rect x="3" y="6" width="6" height="4" fill="#4DABF7"/>
+            <rect x="5" y="7" width="2" height="2" fill="#1D3557"/>
+          </svg>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-closed" class="font-pixel text-xl sm:text-2xl text-[#1D3557]">0</span>
+          <span class="text-sm text-[#2B6CB0] font-bold">END</span>
+        </div>
+      </div>
+
+      <!-- Q1 Count -->
+      <div class="bg-[#FFD43B] pixel-box p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-pixel text-[8px] text-[#1D3557] leading-tight">Q1<br/>RANK</span>
+          <!-- Pixel Trophy Icon -->
+          <svg viewBox="0 0 12 12" class="w-5 h-5 shrink-0" shape-rendering="crispEdges">
+            <rect x="2" y="1" width="8" height="5" fill="#F59F00"/>
+            <rect x="3" y="1" width="6" height="4" fill="#FFF8D6"/>
+            <rect x="1" y="2" width="1" height="2" fill="#1D3557"/>
+            <rect x="10" y="2" width="1" height="2" fill="#1D3557"/>
+            <rect x="4" y="6" width="4" height="2" fill="#1D3557"/>
+            <rect x="3" y="8" width="6" height="2" fill="#1D3557"/>
+          </svg>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-q1" class="font-pixel text-xl sm:text-2xl text-[#1D3557]">0</span>
+          <span class="font-pixel text-[8px] bg-[#1D3557] text-[#FFE066] px-1.5 py-0.5">GOLD</span>
+        </div>
+      </div>
+
+      <!-- Q2 Count -->
+      <div class="bg-[#4DABF7] pixel-box p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-pixel text-[8px] text-[#1D3557] leading-tight">Q2<br/>RANK</span>
+          <!-- Pixel Star / Coin Icon -->
+          <svg viewBox="0 0 12 12" class="w-5 h-5 shrink-0" shape-rendering="crispEdges">
+            <rect x="5" y="1" width="2" height="10" fill="#FFE066"/>
+            <rect x="1" y="5" width="10" height="2" fill="#FFE066"/>
+            <rect x="3" y="3" width="6" height="6" fill="#FFD43B"/>
+            <rect x="4" y="4" width="4" height="4" fill="#FFF8D6"/>
+          </svg>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-q2" class="font-pixel text-xl sm:text-2xl text-[#1D3557]">0</span>
+          <span class="font-pixel text-[8px] bg-white text-[#1D3557] px-1.5 py-0.5 border border-[#1D3557]">BLUE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Search & Filter Controls -->
+    <section class="bg-[#E7F5FF] pixel-box p-4 space-y-3">
+      <!-- Search Input + View Toggle -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="relative flex-1 min-w-[220px]">
+          <svg viewBox="0 0 12 12" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" shape-rendering="crispEdges">
+            <rect x="2" y="1" width="5" height="1" fill="#1D3557"/>
+            <rect x="1" y="2" width="1" height="5" fill="#1D3557"/>
+            <rect x="7" y="2" width="1" height="5" fill="#1D3557"/>
+            <rect x="2" y="7" width="5" height="1" fill="#1D3557"/>
+            <rect x="7" y="7" width="2" height="2" fill="#2B6CB0"/>
+            <rect x="9" y="9" width="2" height="2" fill="#1D3557"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="render()"
+            placeholder="Search journal, publisher, ISSN, theme, or notes..."
+            class="pixel-input w-full pl-9 pr-4 py-1.5"
+          />
+        </div>
+
+        <!-- View Toggle (Table / Card) -->
+        <div class="inline-flex gap-1.5 self-end sm:self-auto shrink-0">
+          <button id="btnViewTable" onclick="setView('table')" class="pixel-btn-sm px-3 py-1.5 font-pixel text-[9px] flex items-center gap-1.5 bg-[#FFD43B] text-[#1D3557]" title="Table View">
+            <span>&#9776;</span>
+            <span>TABLE</span>
+          </button>
+          <button id="btnViewCard" onclick="setView('card')" class="pixel-btn-sm px-3 py-1.5 font-pixel text-[9px] flex items-center gap-1.5 bg-white text-[#1D3557] hover:bg-[#FFE066]" title="Card View">
+            <span>&#9638;</span>
+            <span>CARDS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Filter Dropdowns -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <select id="filterQuartile" onchange="render()" class="pixel-input px-2.5 py-1.5">
+          <option value="All">All Quartiles (Q1/Q2)</option>
+          <option value="Q1">Q1 Only (Gold)</option>
+          <option value="Q2">Q2 Only (Blue)</option>
+        </select>
+
+        <select id="filterType" onchange="render()" class="pixel-input px-2.5 py-1.5">
+          <option value="All">All Submission Types</option>
+          <option value="Rolling">Rolling</option>
+          <option value="Special Issue / CFP Window">CFP / Special Issue</option>
+        </select>
+
+        <select id="filterSubject" onchange="render()" class="pixel-input px-2.5 py-1.5">
+          <option value="All">All Subject Areas</option>
+          <option value="Ethnomusicology & Musicology">Ethnomusicology &amp; Musicology</option>
+          <option value="African Diaspora & Indian Ocean">African Diaspora &amp; Indian Ocean</option>
+          <option value="South Asian Studies">South Asian Studies</option>
+          <option value="Anthropology & Cultural Studies">Anthropology &amp; Cultural Studies</option>
+        </select>
+
+        <select id="filterStatus" onchange="render()" class="pixel-input px-2.5 py-1.5">
+          <option value="All">All Statuses</option>
+          <option value="Open Now">Open Now</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="Closed">Closed</option>
+        </select>
+
+        <select id="filterPublisher" onchange="render()" class="pixel-input px-2.5 py-1.5">
+          <option value="All">All Publishers</option>
+          <option value="Taylor & Francis">Taylor &amp; Francis</option>
+          <option value="Sage">Sage</option>
+          <option value="Brill">Brill</option>
+          <option value="Cambridge University Press">Cambridge Univ. Press</option>
+          <option value="University of Illinois Press">Univ. of Illinois Press</option>
+          <option value="University of Texas Press">Univ. of Texas Press</option>
+          <option value="University of Toronto Press">Univ. of Toronto Press</option>
+          <option value="University of Chicago Press">Univ. of Chicago Press</option>
+          <option value="Wiley">Wiley</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Cute Info Banner -->
+    <div id="sampleNotice" class="bg-[#FFE066] pixel-box px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-base text-[#1D3557]">
+      <div class="flex items-center gap-2">
+        <span class="font-pixel text-[10px] bg-[#2B6CB0] text-white px-2 py-0.5 border-2 border-[#1D3557]">TIP</span>
+        <span>Loaded <strong>15 Q1/Q2 Scopus journals</strong> for Siddi music &amp; identity! Auto-saved to your browser.</span>
+      </div>
+      <button onclick="resetToSampleData()" class="pixel-btn-sm bg-white hover:bg-[#E7F5FF] px-2.5 py-1 font-pixel text-[8px] text-[#1D3557] whitespace-nowrap">
+        RESET LIST
+      </button>
+    </div>
+
+    <!-- 3. Journals Display Container (Table or Cards) -->
+    <section id="journalsContainer">
+      <!-- Rendered dynamically via JS -->
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#1D3557] text-[#FFE066] border-t-4 border-[#1D3557] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-base">
+      <span class="font-pixel text-[9px] text-[#FFE066]">&#9835; SIDDI MUSIC &amp; IDENTITY TRACKER</span>
+      <span class="text-[#E7F5FF]">Auto-saved locally &bull; Always verify official deadlines on publisher portals!</span>
+    </div>
+  </footer>
+
+  <!-- 4. Add / Edit Journal Modal -->
+  <div id="journalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D3557]/75 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-[#FFF8D6] pixel-box-lg w-full max-w-2xl my-8 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 bg-[#2B6CB0] border-b-4 border-[#1D3557] flex items-center justify-between">
+        <h2 id="modalTitle" class="font-pixel text-xs sm:text-sm text-[#FFE066]">NEW QUEST JOURNAL</h2>
+        <button onclick="closeModal()" class="pixel-btn-sm bg-[#FFD43B] text-[#1D3557] font-pixel text-[10px] px-2 py-1" aria-label="Close modal">
+          X
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="journalForm" onsubmit="saveJournal(event)" class="p-5 sm:p-6 space-y-4">
+        <input type="hidden" id="fieldId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Journal Title -->
+          <div class="sm:col-span-2">
+            <label for="fieldTitle" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">JOURNAL TITLE *</label>
+            <input type="text" id="fieldTitle" required placeholder="e.g., Ethnomusicology" class="pixel-input w-full px-3 py-1.5" />
+          </div>
+
+          <!-- Publisher -->
+          <div>
+            <label for="fieldPublisher" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">PUBLISHER *</label>
+            <input type="text" id="fieldPublisher" required placeholder="e.g., Taylor & Francis, Sage" class="pixel-input w-full px-3 py-1.5" />
+          </div>
+
+          <!-- ISSN -->
+          <div>
+            <label for="fieldIssn" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">ISSN / E-ISSN *</label>
+            <input type="text" id="fieldIssn" required placeholder="e.g., 0014-1836" class="pixel-input w-full px-3 py-1.5" />
+          </div>
+
+          <!-- Quartile -->
+          <div>
+            <label for="fieldQuartile" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">QUARTILE *</label>
+            <select id="fieldQuartile" required class="pixel-input w-full px-3 py-1.5">
+              <option value="Q1">Q1 (Gold Rank)</option>
+              <option value="Q2">Q2 (Blue Rank)</option>
+              <option value="Q1/Q2">Q1/Q2 (Mixed)</option>
+            </select>
+          </div>
+
+          <!-- Subject Area -->
+          <div>
+            <label for="fieldSubject" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">SUBJECT / THEME *</label>
+            <select id="fieldSubject" required class="pixel-input w-full px-3 py-1.5">
+              <option value="Ethnomusicology & Musicology">Ethnomusicology &amp; Musicology</option>
+              <option value="African Diaspora & Indian Ocean">African Diaspora &amp; Indian Ocean</option>
+              <option value="South Asian Studies">South Asian Studies</option>
+              <option value="Anthropology & Cultural Studies">Anthropology &amp; Cultural Studies</option>
+            </select>
+          </div>
+
+          <!-- Submission Type -->
+          <div>
+            <label for="fieldType" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">SUBMISSION TYPE *</label>
+            <select id="fieldType" required class="pixel-input w-full px-3 py-1.5">
+              <option value="Rolling">Rolling</option>
+              <option value="Special Issue / CFP Window">Special Issue / CFP Window</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div>
+            <label for="fieldStatus" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">STATUS *</label>
+            <select id="fieldStatus" required class="pixel-input w-full px-3 py-1.5">
+              <option value="Open Now">Open Now</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+
+          <!-- Opening Date -->
+          <div>
+            <label for="fieldOpenDate" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">OPENING DATE</label>
+            <input type="date" id="fieldOpenDate" class="pixel-input w-full px-3 py-1.5" />
+          </div>
+
+          <!-- Closing / Deadline Date -->
+          <div>
+            <label for="fieldCloseDate" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">DEADLINE DATE</label>
+            <input type="date" id="fieldCloseDate" class="pixel-input w-full px-3 py-1.5" />
+          </div>
+
+          <!-- Submission Portal URL -->
+          <div class="sm:col-span-2">
+            <label for="fieldUrl" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">PORTAL URL</label>
+            <input type="url" id="fieldUrl" placeholder="https://..." class="pixel-input w-full px-3 py-1.5" />
+          </div>
+
+          <!-- Notes -->
+          <div class="sm:col-span-2">
+            <label for="fieldNotes" class="block font-pixel text-[9px] text-[#1D3557] mb-1.5">THEME / NOTES</label>
+            <textarea id="fieldNotes" rows="2" placeholder="Special Issue theme, goma/dhamal fit, APC fee, or CiteScore notes..." class="pixel-input w-full px-3 py-1.5 resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Modal Footer Buttons -->
+        <div class="pt-4 border-t-2 border-dashed border-[#1D3557]/30 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <button type="button" id="modalDeleteBtn" onclick="deleteFromModal()" class="hidden pixel-btn px-3 py-2 font-pixel text-[9px] bg-[#E7F5FF] text-[#1D3557] hover:bg-[#4DABF7]">
+              DELETE
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal()" class="pixel-btn px-4 py-2 font-pixel text-[9px] text-[#1D3557] bg-white hover:bg-[#E7F5FF]">
+              CANCEL
+            </button>
+            <button type="submit" class="pixel-btn px-5 py-2 font-pixel text-[9px] text-[#1D3557] bg-[#FFD43B] hover:bg-[#F59F00]">
+              SAVE!
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Replaces confirm()) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D3557]/75 p-4">
+    <div class="bg-[#FFF8D6] pixel-box-lg w-full max-w-sm p-6 text-center space-y-4">
+      <div class="w-12 h-12 bg-[#FFD43B] pixel-box flex items-center justify-center mx-auto">
+        <span class="font-pixel text-lg text-[#1D3557]">!</span>
+      </div>
+      <div>
+        <h3 id="confirmTitle" class="font-pixel text-xs text-[#1D3557]">DELETE QUEST?</h3>
+        <p id="confirmMessage" class="text-lg text-[#1D3557] mt-2">This action cannot be undone.</p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="pixel-btn flex-1 px-4 py-2 font-pixel text-[9px] text-[#1D3557] bg-white hover:bg-[#E7F5FF]">NO</button>
+        <button id="confirmActionBtn" class="pixel-btn flex-1 px-4 py-2 font-pixel text-[9px] text-white bg-[#2B6CB0] hover:bg-[#1D3557]">YES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 pixel-box bg-[#FFD43B] text-[#1D3557] font-pixel text-[10px]">
+    <span id="toastIcon">&#9733;</span>
+    <span id="toastMessage">SAVED!</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'siddi_music_scopus_tracker_8bit_v3';
+    let currentView = 'table';
+    let pendingConfirmCallback = null;
+
+    // 15 real Q1/Q2 Scopus-indexed journals relevant to Siddi music, Indian Ocean diaspora & South Asian identity
+    const SAMPLE_JOURNALS = [
+      {
+        id: 'siddi-1',
+        title: 'Ethnomusicology',
+        publisher: 'University of Illinois Press',
+        issn: '0014-1836',
+        quartile: 'Q1',
+        subject: 'Ethnomusicology & Musicology',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.ethnomusicology.org/page/Pub_Journal',
+        notes: 'Society for Ethnomusicology flagship journal. Strong fit for ethnographic studies of Siddi goma/dhamal performance, rhythm, and identity.',
+        isSample: false
+      },
+      {
+        id: 'siddi-2',
+        title: 'Ethnomusicology Forum',
+        publisher: 'Taylor & Francis',
+        issn: '1741-1912',
+        quartile: 'Q1',
+        subject: 'Ethnomusicology & Musicology',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.tandfonline.com/toc/remf20/current',
+        notes: 'British Forum for Ethnomusicology. Welcomes critical essays on postcolonial soundscapes, diaspora, and South Asian music traditions.',
+        isSample: false
+      },
+      {
+        id: 'siddi-3',
+        title: 'Yearbook for Traditional Music',
+        publisher: 'Cambridge University Press',
+        issn: '0740-1558',
+        quartile: 'Q1',
+        subject: 'Ethnomusicology & Musicology',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.cambridge.org/core/journals/yearbook-for-traditional-music',
+        notes: 'ICTM journal. Ideal for comparative Indian Ocean musical heritage, oral transmission, and audiovisual documentation.',
+        isSample: false
+      },
+      {
+        id: 'siddi-4',
+        title: 'Asian Music',
+        publisher: 'University of Texas Press',
+        issn: '0044-9202',
+        quartile: 'Q2',
+        subject: 'Ethnomusicology & Musicology',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://utpress.utexas.edu/journals/asian-music',
+        notes: 'Society for Asian Music. Focuses on South, Southeast, and East Asian musical practices, ritual music, and regional identity.',
+        isSample: false
+      },
+      {
+        id: 'siddi-5',
+        title: 'Journal of the Royal Musical Association',
+        publisher: 'Cambridge University Press',
+        issn: '0269-0403',
+        quartile: 'Q1',
+        subject: 'Ethnomusicology & Musicology',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.cambridge.org/core/journals/journal-of-the-royal-musical-association',
+        notes: 'Top-tier Q1 musicology journal open to interdisciplinary cultural analysis, historiography, and global music studies.',
+        isSample: false
+      },
+      {
+        id: 'siddi-6',
+        title: 'African and Black Diaspora: An International Journal',
+        publisher: 'Taylor & Francis',
+        issn: '1752-8631',
+        quartile: 'Q2',
+        subject: 'African Diaspora & Indian Ocean',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.tandfonline.com/toc/rabd20/current',
+        notes: 'Core venue for global African diaspora scholarship, including Afro-Asian communities and the Siddis of Gujarat and Karnataka.',
+        isSample: false
+      },
+      {
+        id: 'siddi-7',
+        title: 'Journal of African Cultural Studies',
+        publisher: 'Taylor & Francis',
+        issn: '1369-6815',
+        quartile: 'Q1',
+        subject: 'African Diaspora & Indian Ocean',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.tandfonline.com/toc/cjac20/current',
+        notes: 'High-impact Q1 journal covering African and diasporic expressive culture, performance, music, and identity politics.',
+        isSample: false
+      },
+      {
+        id: 'siddi-8',
+        title: 'Africa',
+        publisher: 'Cambridge University Press',
+        issn: '0001-9720',
+        quartile: 'Q1',
+        subject: 'African Diaspora & Indian Ocean',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.cambridge.org/core/journals/africa',
+        notes: 'International African Institute. Publishes major anthropological and historical work on African diasporas and Indian Ocean ties.',
+        isSample: false
+      },
+      {
+        id: 'siddi-9',
+        title: 'Diaspora: A Journal of Transnational Studies',
+        publisher: 'University of Toronto Press',
+        issn: '1044-2057',
+        quartile: 'Q2',
+        subject: 'African Diaspora & Indian Ocean',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://utpjournals.press/loi/diaspora',
+        notes: 'Interdisciplinary transnationalism journal well-suited for theorizing Siddi belonging, memory, and Afro-Indian identity.',
+        isSample: false
+      },
+      {
+        id: 'siddi-10',
+        title: 'Transforming Anthropology',
+        publisher: 'Wiley',
+        issn: '1051-0558',
+        quartile: 'Q2',
+        subject: 'African Diaspora & Indian Ocean',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://anthrosource.onlinelibrary.wiley.com/journal/15487466',
+        notes: 'Journal of the Association of Black Anthropologists. Strong alignment with race, diaspora, cultural resistance, and ethnography.',
+        isSample: false
+      },
+      {
+        id: 'siddi-11',
+        title: 'South Asia: Journal of South Asian Studies',
+        publisher: 'Taylor & Francis',
+        issn: '0085-6401',
+        quartile: 'Q1',
+        subject: 'South Asian Studies',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.tandfonline.com/toc/csas20/current',
+        notes: 'Leading Q1 South Asian studies journal. Frequently features Gujarat, Karnataka, minority communities, and cultural history.',
+        isSample: false
+      },
+      {
+        id: 'siddi-12',
+        title: 'Contributions to Indian Sociology',
+        publisher: 'Sage',
+        issn: '0069-9667',
+        quartile: 'Q2',
+        subject: 'South Asian Studies',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://journals.sagepub.com/home/cis',
+        notes: 'Premier sociology/anthropology journal on India. Great for caste, community identity, Sufi shrines (Bava Gor), and ritual.',
+        isSample: false
+      },
+      {
+        id: 'siddi-13',
+        title: 'Current Anthropology',
+        publisher: 'University of Chicago Press',
+        issn: '0011-3204',
+        quartile: 'Q1',
+        subject: 'Anthropology & Cultural Studies',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.journals.uchicago.edu/toc/ca/current',
+        notes: 'Flagship Wenner-Gren Q1 journal for major theoretical and ethnographic contributions across anthropology.',
+        isSample: false
+      },
+      {
+        id: 'siddi-14',
+        title: 'Journal of Material Culture',
+        publisher: 'Sage',
+        issn: '1359-1835',
+        quartile: 'Q1',
+        subject: 'Anthropology & Cultural Studies',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://journals.sagepub.com/home/mcu',
+        notes: 'Focuses on objects, instruments (ngoma drums, malunga), embodied practices, and sensory heritage.',
+        isSample: false
+      },
+      {
+        id: 'siddi-15',
+        title: 'Visual Anthropology',
+        publisher: 'Taylor & Francis',
+        issn: '0894-9468',
+        quartile: 'Q2',
+        subject: 'Anthropology & Cultural Studies',
+        type: 'Rolling',
+        status: 'Open Now',
+        openDate: '',
+        closeDate: '',
+        url: 'https://www.tandfonline.com/toc/gvan20/current',
+        notes: 'Great fit for ethnographic film, performance photography, visual documentation of Siddi music, and cultural representation.',
+        isSample: false
+      }
+    ];
+
+    let journals = [];
+
+    // --- Initialization & LocalStorage Persistence ---
+    async function loadJournals() {
+      // 1. When hosted on GitHub Pages, try fetching the auto-updated journals.json first
+      try {
+        const res = await fetch('./journals.json', { cache: 'no-store' });
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (Array.isArray(remoteData) && remoteData.length > 0) {
+            journals = remoteData;
+            saveToStorage();
+            render();
+            return;
+          }
+        }
+      } catch (e) {
+        // Offline or opened locally: fall back to localStorage / built-in list
+      }
+
+      // 2. Fallback to browser localStorage
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            journals = parsed;
+            render();
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to read from localStorage:', e);
+      }
+
+      // 3. First load: populate with all 15 journals
+      journals = [...SAMPLE_JOURNALS];
+      saveToStorage();
+      render();
+    }
+
+    // --- Main Render Function ---
+    function render() {
+      updateStats();
+
+      const container = document.getElementById('journalsContainer');
+      const filtered = getFilteredJournals();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-[#E7F5FF] pixel-box p-12 text-center">
+            <div class="w-12 h-12 bg-[#FFD43B] pixel-box flex items-center justify-center mx-auto mb-3">
+              <span class="font-pixel text-lg text-[#1D3557]">?</span>
+            </div>
+            <h3 class="font-pixel text-xs text-[#1D3557]">NO QUESTS FOUND!</h3>
+            <p class="text-lg text-[#2B6CB0] mt-2">Try adjusting your filters or click + NEW QUEST to add a journal.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentView === 'table') {
+        container.innerHTML = `
+          <div class="bg-white pixel-box-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#1D3557] text-[#FFE066] font-pixel text-[8px] sm:text-[9px] uppercase">
+                    <th class="py-3.5 px-4">Journal &amp; Publisher</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">ISSN</th>
+                    <th class="py-3.5 px-3 text-center">Rank</th>
+                    <th class="py-3.5 px-3">Subject Area</th>
+                    <th class="py-3.5 px-3">Type</th>
+                    <th class="py-3.5 px-3">Status</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">Window</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y-2 divide-[#1D3557]/20 text-lg">
+                  ${filtered.map((j, idx) => `
+                    <tr class="${idx % 2 === 0 ? 'bg-[#FFF8D6]/50' : 'bg-white'} hover:bg-[#E7F5FF] transition">
+                      <td class="py-3 px-4 max-w-xs">
+                        <div class="font-bold text-[#1D3557] text-xl leading-tight">
+                          ${escapeHtml(j.title)}
+                        </div>
+                        <div class="text-base text-[#2B6CB0] font-semibold mt-0.5">${escapeHtml(j.publisher)}</div>
+                        ${j.notes ? `<div class="text-sm text-[#1D3557]/80 mt-0.5 leading-snug line-clamp-2" title="${escapeHtml(j.notes)}">${escapeHtml(j.notes)}</div>` : ''}
+                      </td>
+                      <td class="py-3 px-3 text-base text-[#1D3557] whitespace-nowrap font-bold">${escapeHtml(j.issn)}</td>
+                      <td class="py-3 px-3 text-center whitespace-nowrap">${quartileBadge(j.quartile)}</td>
+                      <td class="py-3 px-3 text-base text-[#1D3557]">${escapeHtml(j.subject)}</td>
+                      <td class="py-3 px-3 text-base text-[#2B6CB0] whitespace-nowrap">${escapeHtml(j.type)}</td>
+                      <td class="py-3 px-3 whitespace-nowrap">${statusBadge(j.status)}</td>
+                      <td class="py-3 px-3 text-base whitespace-nowrap">
+                        <div class="text-[#1D3557]"><span class="text-[#2B6CB0] font-bold">Open:</span> ${formatDate(j.openDate)}</div>
+                        <div class="text-[#1D3557]"><span class="text-[#2B6CB0] font-bold">Due:</span> ${j.closeDate ? formatDate(j.closeDate) : 'Ongoing'}</div>
+                      </td>
+                      <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                          ${j.url ? `
+                            <a href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="pixel-btn-sm px-2 py-1 bg-[#4DABF7] text-[#1D3557] font-pixel text-[8px]" title="Visit Submission Portal">
+                              GO&#8599;
+                            </a>
+                          ` : ''}
+                          <button onclick="openModal('${escapeHtml(j.id)}')" class="pixel-btn-sm px-2 py-1 bg-[#FFD43B] text-[#1D3557] font-pixel text-[8px]" title="Edit Journal">
+                            EDIT
+                          </button>
+                          <button onclick="confirmDelete('${escapeHtml(j.id)}')" class="pixel-btn-sm px-2 py-1 bg-[#E7F5FF] text-[#1D3557] font-pixel text-[8px] hover:bg-[#1D3557] hover:text-[#FFE066]" title="Delete Journal">
+                            X
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        // Cute 8-Bit Quest Card View
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map(j => `
+              <div class="bg-white pixel-box p-4 flex flex-col justify-between space-y-3 hover:bg-[#FFF8D6] transition">
+                <div class="space-y-2.5">
+                  <div class="flex items-start justify-between gap-2 pb-2 border-b-2 border-dashed border-[#1D3557]/30">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${quartileBadge(j.quartile)}
+                      ${statusBadge(j.status)}
+                    </div>
+                    <span class="text-sm font-bold text-[#2B6CB0] shrink-0">${escapeHtml(j.issn)}</span>
+                  </div>
+
+                  <div>
+                    <h3 class="font-bold text-[#1D3557] text-2xl leading-tight">${escapeHtml(j.title)}</h3>
+                    <p class="text-base text-[#2B6CB0] font-semibold mt-0.5">${escapeHtml(j.publisher)} &bull; ${escapeHtml(j.subject)}</p>
+                  </div>
+
+                  <div class="bg-[#E7F5FF] border-2 border-[#1D3557] p-2.5 text-base space-y-1">
+                    <div class="flex justify-between">
+                      <span class="text-[#2B6CB0] font-bold">Type:</span>
+                      <span class="text-[#1D3557]">${escapeHtml(j.type)}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-[#2B6CB0] font-bold">Opens:</span>
+                      <span class="text-[#1D3557]">${formatDate(j.openDate)}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-[#2B6CB0] font-bold">Deadline:</span>
+                      <span class="text-[#1D3557]">${j.closeDate ? formatDate(j.closeDate) : 'Ongoing'}</span>
+                    </div>
+                  </div>
+
+                  ${j.notes ? `<p class="text-base text-[#1D3557]/90 leading-snug">${escapeHtml(j.notes)}</p>` : ''}
+                </div>
+
+                <div class="pt-3 border-t-2 border-dashed border-[#1D3557]/30 flex items-center justify-between gap-2">
+                  ${j.url ? `
+                    <a href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="pixel-btn-sm px-2.5 py-1 bg-[#4DABF7] text-[#1D3557] font-pixel text-[8px]">
+                      PORTAL &#8599;
+                    </a>
+                  ` : `<span class="text-sm text-[#1D3557]/50">No link</span>`}
+
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openModal('${escapeHtml(j.id)}')" class="pixel-btn-sm px-2.5 py-1 bg-[#FFD43B] text-[#1D3557] font-pixel text-[8px]">EDIT</button>
+                    <button onclick="confirmDelete('${escapeHtml(j.id)}')" class="pixel-btn-sm px-2.5 py-1 bg-[#E7F5FF] text-[#1D3557] font-pixel text-[8px] hover:bg-[#1D3557] hover:text-[#FFE066]">DEL</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // --- Modal Logic ---
+    function openModal(id = null) {
+      const modal = document.getElementById('journalModal');
+      const form = document.getElementById('journalForm');
+      const title = document.getElementById('modalTitle');
+      const delBtn = document.getElementById('modalDeleteBtn');
+      form.reset();
+
+      if (id) {
+        const j = journals.find(item => item.id === id);
+        if (!j) return;
+        title.textContent = 'EDIT QUEST JOURNAL';
+        document.getElementById('fieldId').value = j.id;
+        document.getElementById('fieldTitle').value = j.title || '';
+        document.getElementById('fieldPublisher').value = j.publisher || '';
+        document.getElementById('fieldIssn').value = j.issn || '';
+        document.getElementById('fieldQuartile').value = j.quartile || 'Q1';
+        document.getElementById('fieldSubject').value = j.subject || 'Ethnomusicology & Musicology';
+        document.getElementById('fieldType').value = j.type || 'Rolling';
+        document.getElementById('fieldStatus').value = j.status || 'Open Now';
+        document.getElementById('fieldOpenDate').value = j.openDate || '';
+        document.getElementById('fieldCloseDate').value = j.closeDate || '';
+        document.getElementById('fieldUrl').value = j.url || '';
+        document.getElementById('fieldNotes').value = j.notes || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        title.textContent = 'NEW QUEST JOURNAL';
+        document.getElementById('fieldId').value = '';
+        delBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('journalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function deleteFromModal() {
+      const id = document.getElementById('fieldId').value;
+      if (!id) return;
+      closeModal();
+      confirmDelete(id);
+    }
+
+    function saveJournal(event) {
+      event.preventDefault();
+      const id = document.getElementById('fieldId').value;
+      const entry = {
+        id: id || 'jrnl-' + Date.now(),
+        title: document.getElementById('fieldTitle').value.trim(),
+        publisher: document.getElementById('fieldPublisher').value.trim(),
+        issn: document.getElementById('fieldIssn').value.trim(),
+        quartile: document.getElementById('fieldQuartile').value,
+        subject: document.getElementById('fieldSubject').value.trim(),
+        type: document.getElementById('fieldType').value,
+        status: document.getElementById('fieldStatus').value,
+        openDate: document.getElementById('fieldOpenDate').value,
+        closeDate: document.getElementById('fieldCloseDate').value,
+        url: document.getElementById('fieldUrl').value.trim(),
+        notes: document.getElementById('fieldNotes').value.trim(),
+        isSample: false
+      };
+
+      if (id) {
+        const idx = journals.findIndex(j => j.id === id);
+        if (idx !== -1) journals[idx] = entry;
+        showToast('QUEST UPDATED!');
+      } else {
+        journals.unshift(entry);
+        showToast('QUEST ADDED!');
+      }
+
+      saveToStorage();
+      closeModal();
+      render();
+    }
+
+    // --- Delete & Reset Confirmation ---
+    function confirmDelete(id) {
+      const j = journals.find(item => item.id === id);
+      if (!j) return;
+      document.getElementById('confirmTitle').textContent = 'DELETE QUEST?';
+      document.getElementById('confirmMessage').textContent = `Remove "${j.title}" from your board?`;
+      document.getElementById('confirmActionBtn').textContent = 'YES';
+      pendingConfirmCallback = () => {
+        journals = journals.filter(item => item.id !== id);
+        saveToStorage();
+        render();
+        showToast('QUEST DELETED!');
+      };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function resetToSampleData() {
+      document.getElementById('confirmTitle').textContent = 'RESET QUEST BOARD?';
+      document.getElementById('confirmMessage').textContent = 'Replace your current list with the 15 default Q1/Q2 Siddi research journals?';
+      document.getElementById('confirmActionBtn').textContent = 'RESET';
+      pendingConfirmCallback = () => {
+        journals = [...SAMPLE_JOURNALS];
+        saveToStorage();
+        render();
+        showToast('LIST RESTORED!');
+      };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirmActionBtn').addEventListener('click', () => {
+      if (pendingConfirmCallback) pendingConfirmCallback();
+      closeConfirmModal();
+    });
+
+    // --- Export / Import ---
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportToCSV() {
+      const headers = ['Title', 'Publisher', 'ISSN', 'Quartile', 'Subject Area', 'Submission Type', 'Status', 'Opening Date', 'Deadline Date', 'Portal URL', 'Notes'];
+      const rows = journals.map(j => [
+        j.title, j.publisher, j.issn, j.quartile, j.subject, j.type, j.status, j.openDate || '', j.closeDate || '', j.url || '', j.notes || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+      const csv = [headers.join(','), ...rows].join('\n');
+      triggerDownload(csv, 'scopus_journal_tracker.csv', 'text/csv;charset=utf-8;');
+      showToast('CSV EXPORTED!');
+    }
+
+    function exportToJSON() {
+      const json = JSON.stringify(journals, null, 2);
+      triggerDownload(json, 'scopus_journal_tracker_backup.json', 'application/json');
+      showToast('JSON SAVED!');
+    }
+
+    function importFromJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid format');
+          journals = imported;
+          saveToStorage();
+          render();
+          showToast(`LOADED ${imported.length}!`);
+        } catch (err) {
+          showToast('INVALID JSON!', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeConfirmModal();
+      }
+    });
+
+    // --- Simple 8-Bit Login Gate ---
+    const AUTH_KEY = 'mos_quest_board_logged_in';
+    const DEFAULT_USER = 'mo';
+    const DEFAULT_PASS = 'siddi2027';
+
+    function checkAuth() {
+      const screen = document.getElementById('loginScreen');
+      if (sessionStorage.getItem(AUTH_KEY) === 'true') {
+        screen.classList.add('hidden');
+      } else {
+        screen.classList.remove('hidden');
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('loginUser').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value.trim();
+      const err = document.getElementById('loginError');
+
+      if (user === DEFAULT_USER && pass === DEFAULT_PASS) {
+        sessionStorage.setItem(AUTH_KEY, 'true');
+        err.classList.add('hidden');
+        document.getElementById('loginScreen').classList.add('hidden');
+        showToast('WELCOME BACK, MO!');
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.getElementById('loginPass').value = '';
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    // Boot App
+    checkAuth();
+    loadJournals();
+  </script>
+</body>
+</html>
